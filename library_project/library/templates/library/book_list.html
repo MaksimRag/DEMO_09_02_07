@@ -1,0 +1,22 @@
+{% extends "library/base.html" %}
+
+{% block title %}Список книг{% endblock %}
+
+{% block content %}
+<h2>Все книги</h2>
+<p><a href="/books/new/">+ Добавить книгу</a></p>
+<ul>
+    {% for book in books %}
+        <li>
+            <a href="/books/{{ book.id }}/">{{ book.title }}</a>
+            — {{ book.author|default:"автор не указан" }}
+            ({{ book.publication_year }})
+            {% if book.genres.all %}
+                [{% for g in book.genres.all %}{{ g.name }}{% if not forloop.last %}, {% endif %}{% endfor %}]
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>Книг пока нет.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

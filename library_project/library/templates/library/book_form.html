@@ -1,0 +1,14 @@
+{% extends "library/base.html" %}
+
+{% block title %}Форма книги{% endblock %}
+
+{% block content %}
+<h2>{% if form.instance.pk %}Редактировать книгу{% else %}Новая книга{% endif %}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сохранить</button>
+    <a href="/books/">Отмена</a>
+</form>
+{% endblock %}
